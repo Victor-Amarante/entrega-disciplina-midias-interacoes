@@ -1,0 +1,111 @@
+% !TEX root = ../main.tex
+\section{Metodologia}\label{sec:metodologia}
+
+O instrumento é um jogo de navegador, jogado pelo celular, em que humanos e agentes respondem ao mesmo questionário e só os humanos julgam.
+Esta seção descreve as fases do jogo, os agentes, as perguntas, a distribuição dos cartões, o placar e o que mudou entre a primeira rodada e a versão final.
+
+\subsection{As fases de uma sala}
+
+O apresentador cria uma sala e projeta um QR code. Cada pessoa entra pelo celular com um apelido. A sala passa por quatro fases (Fig.~\ref{fig:fluxo}):
+\begin{enumerate}
+\item \textbf{Armadilhas.} Cada pessoa escreve até duas perguntas para pegar robôs, de um de três tipos. O apresentador escolhe quais entram no questionário.
+\item \textbf{Questionário.} Os humanos respondem pelo celular. Ao mesmo tempo, os agentes respondem no servidor, em segundo plano.
+\item \textbf{Caçada.} Cada pessoa recebe até oito cartões anônimos, identificados só por um número. Cada cartão traz todas as respostas de um respondente. A pessoa dá o veredito, humano ou máquina, e pode marcar a resposta que serviu de pista.
+\item \textbf{Placar.} O telão mostra o acerto da sala ao lado da régua do acaso, a matriz de vereditos, as perguntas que mais entregaram agentes e a grade com o veredito de cada jogador em cada cartão. No celular, cada pessoa vê quem era quem.
+\end{enumerate}
+A sala inteira pode ser exportada em JSON. A exportação tem as perguntas, as respostas, as personas, os vereditos com as pistas e o custo de cada agente, mas não os tokens de acesso.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=4mm and 5mm,
+  fase/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=10mm, text width=17mm, inner sep=2pt},
+  agente/.style={fase, text width=34mm, dashed},
+  seta/.style={-{Stealth[length=1.8mm]}, thin}]
+\node[fase] (arm) {Armadilhas\\[-1pt]{\scriptsize turma escreve}};
+\node[fase, right=of arm] (que) {Questionário\\[-1pt]{\scriptsize humanos respondem}};
+\node[fase, right=of que, very thick] (cac) {Caçada\\[-1pt]{\scriptsize humano ou máquina?}};
+\node[fase, right=of cac] (pla) {Placar\\[-1pt]{\scriptsize quem era quem}};
+\node[agente, below=9mm of $(que)!0.5!(cac)$] (age) {8 agentes de LLM\\[-1pt]{\scriptsize fila de 2, cada um vê os anteriores}};
+\draw[seta] (arm) -- (que);
+\draw[seta] (que) -- (cac);
+\draw[seta] (cac) -- (pla);
+\draw[seta] (arm.south) |- node[pos=0.3, left, font=\scriptsize, align=right] {mesmas\\perguntas} (age.west);
+\draw[seta] (cac.south |- age.north) -- node[right, font=\scriptsize] {cartões} (cac.south);
+\end{tikzpicture}}
+\caption{Fluxo de uma sala. Humanos e agentes respondem às mesmas perguntas, e as respostas dos dois grupos viram cartões anônimos que só os humanos julgam.}
+\label{fig:fluxo}
+\end{figure}
+
+\subsection{Os agentes}
+
+Cada agente recebe uma persona de desenvolvedor de software montada por combinação de listas fixas.
+A persona tem nome, gênero, idade, cargo, área e linguagens, empresa e modelo de trabalho, formação, cidade, rotina, ferramenta preferida, consumo de mídia, opinião sobre IA, um detalhe da vida pessoal e um jeito de escrever no celular.
+Regras de conflito evitam combinações implausíveis, como um estagiário com 16 anos de carreira.
+A persona é de desenvolvedor, e não de estudante, por dois motivos: fica perto da realidade da turma, e o ofício é bem documentado, o que ajuda o modelo a sustentar a persona.
+
+O prompt de sistema (Apêndice~\ref{ap:prompt}) segue o desenho de Westwood \cite{westwood2025threat}: persona longa e instrução para parecer humano. A versão final acrescentou regras que vieram da primeira rodada:
+\begin{itemize}
+\item pergunta boba leva de uma a três palavras, sem ressalva nem piada;
+\item nada de tentar ser interessante;
+\item nada de listas, aspas, markdown ou emoji;
+\item nunca dizer ou insinuar que é uma IA.
+\end{itemize}
+O agente devolve as respostas em JSON. Se faltar alguma resposta, ou se aparecer um caractere fora do alfabeto latino, ele responde de novo, até duas vezes.
+
+Para evitar que os agentes convirjam para a resposta mais provável do modelo, eles respondem em fila, dois de cada vez.
+Cada agente recebe as respostas dos agentes que já terminaram, com a instrução de não repetir a mesma ideia, as mesmas palavras nem o mesmo começo de frase. A instrução libera a resposta óbvia quando a pergunta é simples.
+Com oito agentes, os dois primeiros não veem nada e os dois últimos veem seis respostas.
+Os agentes nunca veem as respostas dos humanos.
+
+\subsection{As perguntas}
+
+Na versão final, os juízes só escrevem perguntas que os dois lados conseguem responder. Assim, a pista tem de vir do jeito de responder, e não do que cada lado sabe. São três tipos:
+\begin{itemize}
+\item \textbf{pegadinha:} uma pergunta boba que todo mundo sabe responder (``Qual é o contrário de uma coxinha?'');
+\item \textbf{sem filtro:} uma opinião forte, que uma pessoa dá sem cerimônia e um modelo educado tende a amaciar (``Qual opinião sobre IA você tem, mas evitaria postar no LinkedIn?'');
+\item \textbf{experiência vivida:} um episódio concreto e banal (``Conte uma pequena vergonha que você passou no trabalho ou na faculdade.'').
+\end{itemize}
+Um banco de nove perguntas, três de cada tipo, completa o questionário. Cada sala começa com uma pergunta de cada tipo sorteada do banco, e as vagas restantes vão para as armadilhas da turma.
+
+Cinco tipos usados na primeira rodada saíram:
+\begin{itemize}
+\item pergunta genérica;
+\item checagem de atenção;
+\item contexto local;
+\item evento impossível;
+\item pergunta sobre o que aconteceu na sala.
+\end{itemize}
+A checagem de atenção se mostrou mais fácil para a máquina do que para as pessoas. Os outros quatro tipos entregavam o agente pelo conteúdo, porque só um dos lados sabia a resposta.
+
+\subsection{Distribuição dos cartões e régua do acaso}
+
+Cada juiz recebe $k=8$ cartões, nunca o próprio. Com $A$ agentes e $H$ humanos na sala, o juiz recebe $a=\min(A, k/2)$ agentes e $h=\min(H-1, k-a)$ humanos. Se faltarem humanos, as vagas vão para mais agentes.
+Dentro de cada grupo, o sorteio escolhe primeiro os respondentes menos julgados até ali, para que cada um receba um número parecido de vereditos.
+A partir de cinco humanos e quatro agentes, cada juiz recebe quatro de cada.
+
+Como a proporção de agentes muda com o tamanho da sala, o placar compara o acerto com a \emph{régua do acaso}:
+\begin{equation}
+r = \frac{\max(V_A, V_H)}{V_A + V_H},
+\end{equation}
+em que $V_A$ e $V_H$ são os vereditos dados sobre agentes e sobre humanos.
+A régua é o acerto de um juiz que dá sempre o mesmo veredito sem ler nada.
+Com dois humanos e quatro agentes, por exemplo, cada juiz recebe quatro agentes e um humano, e a régua vai a 80\%.
+Quando só há um tipo de cartão em jogo, o placar avisa que não há o que medir.
+
+\subsection{O que mudou entre as rodadas}
+
+A Tabela~\ref{tab:mudancas} lista as mudanças entre a primeira rodada e a versão final, cada uma com a observação que a motivou.
+O segundo ato da primeira versão, uma enquete em que a turma via respostas sintéticas virarem o resultado, saiu porque pareceu outro experimento e não engajou.
+
+\input{tables/mudancas}
+
+\subsection{Implementação}
+
+O backend usa FastAPI, guarda cada sala em memória com uma cópia em JSON e lança os agentes em segundo plano.
+O frontend é Next.js exportado como site estático e servido pelo próprio backend, e os celulares acompanham as fases por \emph{polling}.
+Uma imagem Docker publica os dois juntos.
+Os agentes chamam qualquer API compatível com a da OpenAI. Na versão final, a chamada vai para o modelo \texttt{abliterated-\allowbreak model-\allowbreak large-\allowbreak v2}, um GLM-5.3 com a recusa removida \cite{abliteration2026}, com temperatura 1 e esforço de raciocínio baixo.
+Sem chave de API, o jogo roda em modo simulado, com respostas prontas.
+O código, os dados das salas e o script de análise estão no repositório do projeto \cite{amarante2026mapa}.

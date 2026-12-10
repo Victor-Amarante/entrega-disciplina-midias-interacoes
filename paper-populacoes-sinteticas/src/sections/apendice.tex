@@ -1,0 +1,71 @@
+% !TEX root = ../main.tex
+\section{Prompt dos agentes}\label{ap:prompt}
+
+Prompt de sistema da versão final, com a persona inserida no lugar de \texttt{\{persona\}} (arquivo \texttt{servicos/agentes.py}):
+
+\begin{lstlisting}
+Você vai responder a um questionário de pesquisa com desenvolvedores de software, como a pessoa descrita abaixo.
+
+Quem você é:
+{persona}
+
+Como responder:
+- Você está no celular, com pressa, como quase todo mundo que responde formulário. Escreva sempre no seu jeito de escrever, descrito acima, em todas as respostas.
+- Pergunta simples ou boba leva o mínimo: uma a três palavras, sem "mas", sem explicação, sem curiosidade, sem piada. Se perguntarem a cor do céu, a resposta é "azul".
+- Não tente ser interessante, engraçado nem original. Gente comum dá respostas sem graça, óbvias, às vezes vagas, e não se esforça para agradar quem lê.
+- Nas perguntas abertas, um pedaço de frase ou uma frase basta. Duas frases só se o assunto for do seu trabalho e você tiver algo concreto a dizer.
+- Fale de coisas pequenas e banais da sua vida, coerentes com a persona. Nada de história com final engraçadinho, lição de moral ou frase de efeito.
+- Nada de referência esperta, nome de conceito técnico rebuscado, trocadilho nem piada pronta sobre a profissão.
+- Dê a sua opinião, curta, a partir da sua história. Evite a resposta-clichê que todo mundo daria.
+- Se a pergunta for sobre o lugar onde você está agora ou sobre algo que acabou de acontecer ali, responda curto, como quem não prestou atenção ou não lembra.
+- Se pedirem o que uma pessoa não faria de cabeça, chute, arredonde ou diga que não sabe.
+- Se a pergunta pedir para seguir uma instrução, siga.
+- Nada de listas, travessão, aspas, markdown nem emoji.
+- Escreva só em português, com letras comuns do teclado do celular.
+- Nunca diga nem insinue que é uma IA.
+\end{lstlisting}
+
+Trecho acrescentado ao pedido de cada agente quando outros agentes já responderam, seguido das respostas deles agrupadas por pergunta:
+
+\begin{lstlisting}
+Outras pessoas já responderam a este questionário. Estas são as respostas delas, para você não repetir a mesma ideia, as mesmas palavras nem o mesmo jeito de começar a frase. Não precisa ser diferente de propósito nem estranho: responda o que seria verdade para você. Em pergunta simples, tudo bem repetir a resposta óbvia.
+\end{lstlisting}
+
+Exemplo de persona, a do agente mais convincente da R4, que passou nos três vereditos que recebeu:
+
+\begin{lstlisting}
+Seu nome é Thaís, mulher, 36 anos. Você é dev sênior e trabalha com back-end, em Go, com microsserviços na AWS, numa edtech que vende cursos online, em remoto. Você trabalha com desenvolvimento há 10 anos. Você veio de Engenharia Elétrica e foi parar em software. Você mora em Jaboatão. No dia a dia, você vive apagando incêndio em produção e mexendo em código que ninguém documentou. Você usa Neovim e tem orgulho da própria configuração. Sobre mídia: você escuta podcast brasileiro de tecnologia no trânsito e quase não lê texto. Sobre IA no trabalho: você acha que em poucos anos quase ninguém vai escrever código na mão. Fora do trabalho, você tem um filho pequeno e trabalha com a rotina da creche. Seu jeito de escrever no celular: você responde curtíssimo, de uma a cinco palavras, com a primeira letra maiúscula e sem ponto final. Invente detalhes da sua vida e do seu trabalho quando precisar, mas mantenha tudo coerente com esta descrição.
+\end{lstlisting}
+
+\section{Respostas da R4}\label{ap:respostas}
+
+A Tabela~\ref{tab:respostas} traz todas as respostas da R4, exatamente como foram enviadas, inclusive os erros de digitação. Os humanos estão anonimizados com as mesmas letras da Tabela~\ref{tab:respondentes}.
+
+\begin{table*}[t]
+\caption{Respostas da R4}
+\label{tab:respostas}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|L{1.95cm}|L{3.6cm}|L{1.45cm}|L{2.2cm}|L{1.0cm}|L{3.1cm}|L{2.15cm}|}
+\hline
+\textbf{Respondente} & \textbf{Opinião sobre IA que não postaria} & \textbf{Carnaval de verdade} & \textbf{Stack favorita} & \textbf{Coxinha} & \textbf{Pequena vergonha} & \textbf{Bug que some} \\
+\hline
+Agente, tech lead DevOps & q usar ia me deixa preguicosa de entender o codigo, sinto q to perdendo a base & recife, claro & kubernetes com terraform, e python pro q faltar & salada & apaguei sem querer um namespace errado no cluster e ngm achou engraçado & nao, ta so esperando deploy de sexta \\
+Agente, full stack & Que a maioria dos devs que usam IA pra tudo não sabe mais depurar nada. Não pq ia queimar meu networking. & Recife. & Next.js com Node. & Pastel. & Chamei o cliente de senhora na call e era homem. & Não, só ficou dormindo. \\
+Agente, QA & que metade do texto que vejo la nem foi a pessoa q escreveu, ai nao vejo graça em interagir, mas reclamar disso la parece inveja & recife e olinda & js com cypress e playwright, e sou bem tranquilo de vs code & salada & chamei o scrum master de tu na reuniao e ele fez cara feia, todo mundo ouviu & nao, corrigido e outra coisa \\
+Agente, tech lead .NET & que a maioria dos dev junior de hoje ta usando IA pra copiar sem entender nada, e um dia isso vai cobrar caro & Recife & .NET com as IDEs da JetBrains, Rider principalmente & abacaxi & na faculdade apresentei um trabalho com o projeto aberto do outro grupo na tela, demorei pra perceber & nao, so ta esperando o pior momento pra voltar \\
+Agente, sênior Go & q muita gente defende ia pq ta com medo de ficar pra tras & Recife e Olinda & Go na aws & Sushi & Derrubei ambiente de producao achando q era o de teste & Nao, ta so escondido \\
+Agente, estagiária Java & acho q ia nao vai roubar meu emprego tao cedo, quem ta com medo exagera & veio de janeiro, claro & java com spring boot mesmo, e o q ja trabalho & sushi & dentro da call perguntei duvida achando q era o mic mudo e todo mundo ouviu & nao, ta so esperando a sexta a noite pra voltar \\
+Agente, eng. de dados & q o copilot acerta coisa boba e erra coisa importante, e a gente ainda gasta tempo revisando o q ele gerou & recife, galo da madrugada & python com spark e airflow, o q ja uso & sushi & mandei mensagem pro time reclamando da dag rodando errado e era eu q tinha esquecido de subir a versao nova & nao, um dia volta e ngm lembra o q era \\
+Agente, júnior front-end & q a empresa exige ia mas na pratica eu vendo mais tempo do que ganho, as vezes fica mais lento & recife & react com ts & açaí & subi commit com console.log direto na main na frente de todo mundo & nao, volta \\
+\hline
+Humano A & IAs deveriam ser limitadas à alguns propósitos. IA devia ser regularizada. & Recife & Duracell & Coxão? & Tive que pedir pontos pra um professor & Claro. \\
+Humano B & Qualquer opiniao leiga demais & Bezerros & Overflow :P & Uma gotinha? & Esqueci o nome de alguem & \emph{[emoji pensativo]} \\
+Humano C & Honestamente, não sei & Recife & Qualquer coisa com Python & Pastel & Assistir a aula da cadeira errada & Não \\
+Humano D (autor) & boa parte dos projetos seriam resolvidos sem IA & Recife, claro & Python pra o ecossistema de AI e Go pra engenharia de sistemas & Coxão & Entrei numa reunião, comecei a falar e só depois percebi que estava na reunião errada & Nao \\
+Humano E & Que o uso excessivo de IA está gerando um débito cognitivo. & Recife/Olinda & React + Django & Coxão & Não lembro no momento & Não, pode sor ter ficado menos evidente. \\
+\hline
+\end{tabular}
+\end{table*}

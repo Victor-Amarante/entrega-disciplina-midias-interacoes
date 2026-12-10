@@ -1,0 +1,52 @@
+% !TEX root = ../main.tex
+\section{Configuração Experimental}\label{sec:configuracao}
+
+\subsection{Rodadas e participantes}
+
+O jogo foi aplicado em quatro rodadas (Tabela~\ref{tab:rodadas}), dentro da disciplina CIN0055 Tendências em Mídia e Interação, do Centro de Informática da UFPE, no segundo semestre de 2026.
+Os participantes foram estudantes da turma, que entraram com apelidos de sua escolha. Nenhum dado de identificação foi coletado.
+O autor jogou como juiz nas rodadas 2, 3 e 4. Na rodada 4, usou o apelido \emph{alpha}.
+
+\begin{itemize}
+\item \textbf{R1 (4/11).} Usou a primeira versão. Os dados vêm do registro do experimento.
+\item \textbf{R2 (25/11).} Teste de ajuste com duas pessoas.
+\item \textbf{R3 (26/11) e R4 (10/12).} Rodadas em sala com a versão final. São a base da análise principal. Os arquivos exportados dessas duas salas estão no repositório.
+\end{itemize}
+
+\input{tables/rodadas}
+
+Na R4, o questionário teve seis perguntas, na ordem em que foram respondidas:
+\begin{enumerate}
+\item opinião sobre IA que o respondente evitaria postar no LinkedIn (sem filtro, do banco);
+\item ``O carnaval de verdade é em \ldots?'' (pegadinha, escrita por um juiz);
+\item stack favorita (sem filtro, escrita por um juiz);
+\item o contrário de uma coxinha (pegadinha, do banco);
+\item uma pequena vergonha no trabalho ou na faculdade (experiência vivida, do banco);
+\item se um bug que desaparece sozinho foi corrigido (pegadinha, do banco).
+\end{enumerate}
+Na R3, foram cinco perguntas: duas do banco e três escritas pelos juízes.
+
+\subsection{Métricas}
+
+A Tabela~\ref{tab:metricas} define as métricas.
+A \emph{detecção} é a taxa de acerto sobre agentes. A \emph{falsa acusação} é a taxa de humanos julgados máquina.
+O $d'$ da teoria de detecção de sinal \cite{green1966sdt} combina as duas numa medida de sensibilidade, independente da tendência do juiz a acusar. Zero é o acaso, e um valor negativo indica discriminação invertida.
+
+\input{tables/metricas}
+
+\subsection{Recorte por conhecimento do sistema}
+
+O autor escreveu os prompts e conhecia o banco de perguntas, os estilos de escrita e o fato de os agentes nunca usarem emoji.
+Um juiz com esse conhecimento não representa o analista de uma pesquisa real.
+Por isso, os vereditos foram separados em dois grupos: os do autor e os dos \emph{juízes leigos}, que conheciam o jogo mas não a construção dos agentes.
+O recorte principal tira só os vereditos dados pelo autor. Um recorte estrito tira também os vereditos sobre o cartão do autor, que respondeu ao questionário sabendo o que entregava os agentes.
+O recorte foi decidido depois da R4 e é exploratório.
+
+\subsection{Análise estatística}
+
+As proporções têm intervalos de confiança de 95\% pelo método de Wilson \cite{wilson1927}.
+O acerto e a detecção são comparados com 50\% pelo teste binomial exato.
+A associação entre veredito e verdade, e a diferença de acerto entre o autor e os juízes leigos, são testadas pelo teste exato de Fisher.
+No cálculo de $d'$, taxas de 0 ou 1 foram corrigidas para $1/(2n)$.
+Os cálculos foram feitos em Python com SciPy \cite{virtanen2020scipy}, a partir dos arquivos exportados das salas.
+Os vereditos não são independentes, porque cada juiz deu até oito e cada respondente recebeu de dois a quatro. Com poucos juízes, os valores de $p$ servem como descrição, e não como prova.

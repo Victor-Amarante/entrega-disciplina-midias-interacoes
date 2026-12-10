@@ -1,0 +1,24 @@
+% !TEX root = ../main.tex
+\section{Conclusão}\label{sec:conclusao}
+
+Em respostas abertas e curtas, a coerência deixou de provar que há uma pessoa do outro lado, pelo menos para quem não sabe como o agente foi construído.
+Nas duas salas da versão final, juízes leigos pegaram 4 de 22 agentes e acusaram 9 de 20 humanos. O único juiz acima do acaso foi o autor, que conhecia os prompts.
+
+O estudo mostrou o mecanismo em três passos:
+\begin{enumerate}
+\item a primeira rodada achou uma pista, a forma do texto;
+\item a versão seguinte apagou essa pista com uma mudança de prompt;
+\item os juízes continuaram usando a pista antiga e passaram a acusar humanos.
+\end{enumerate}
+A detecção por leitura humana é, portanto, uma defesa frágil. Cada sinal descoberto pode ser corrigido pelo atacante, e o erro recai sobre quem escreve diferente.
+Com respostas sintéticas a menos de um décimo de centavo de dólar, o que protege uma pesquisa online passa a ser a verificação de quem responde, e não a leitura do que foi respondido.
+
+\subsection*{Trabalhos futuros}
+
+\begin{enumerate}
+\item \textbf{Separar as mudanças.} Rodar o mesmo questionário com o modelo comercial e com o modelo sem recusa, com e sem estilo de escrita, uma condição por sala.
+\item \textbf{Juízes que não sabem.} Misturar agentes num questionário apresentado como pesquisa comum e pedir, só no fim, que analistas marquem as respostas suspeitas.
+\item \textbf{Treinar o juiz.} Mostrar aos juízes os sinais usados pelo autor e medir se a detecção sobe, e por quanto tempo, antes que o prompt se adapte.
+\item \textbf{Mais salas.} Acumular rodadas de outras turmas e analisar os vereditos com modelos de efeitos mistos, com o juiz e o respondente como efeitos aleatórios.
+\item \textbf{Medir a manipulação.} Retomar o segundo ato e medir quantas respostas sintéticas viram uma enquete real da turma.
+\end{enumerate}

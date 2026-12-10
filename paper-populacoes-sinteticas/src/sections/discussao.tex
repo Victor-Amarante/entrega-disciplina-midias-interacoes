@@ -1,0 +1,59 @@
+% !TEX root = ../main.tex
+\section{Discussão}\label{sec:discussao}
+
+A Tabela~\ref{tab:rqs} resume as respostas às quatro perguntas de pesquisa.
+As subseções abaixo discutem cada uma.
+
+\input{tables/rqs}
+
+\subsection{A pista da forma é controlada pelo atacante}
+
+Na R1, a turma aprendeu uma regra: texto limpo é máquina.
+A versão final foi desenhada contra essa regra, e os agentes passaram a escrever em minúsculas, sem acento e abreviando.
+Na R4, a forma ainda separava os grupos, mas ao contrário: os humanos usaram maiúscula inicial em 93\% das respostas, e os agentes, em 25\%.
+Os juízes leigos não leram essa inversão. O único agente que escrevia ``certinho'' foi pego, e humanos que escreveram com cuidado foram acusados.
+Qualquer pista de forma, portanto, pertence a quem escreve o prompt. Basta uma linha de instrução para invertê-la, enquanto o juiz continua aplicando a regra antiga.
+Isso responde à RQ2: as pistas que os juízes usaram não resistiram a um ajuste do atacante.
+
+\subsection{A desconfiança recai sobre quem responde diferente}
+
+Os humanos fizeram trocadilhos e responderam com emoji e ironia. Nenhum agente fez isso, porque o prompt proíbe piada.
+Mesmo assim, o humano mais acusado da R4 foi o que mais brincou, e as seis acusações dos juízes leigos se apoiaram em respostas com humor, dúvida ou cautela.
+Para um juiz que procura máquinas, a resposta fora do esperado parece defeito, e não personalidade.
+Numa pesquisa real, as respostas acusadas seriam descartadas. Quem seria excluído é justamente quem responde de um jeito menos padronizado.
+É o custo de exclusão previsto em H3, que na amostra recaiu sobre a variação humana, e não sobre os agentes.
+
+\subsection{O que ainda distingue os agentes depende de saber como foram feitos}
+
+Os agentes escreveram o dobro de palavras, e a diferença foi maior nas perguntas abertas: 19,2 contra 7,4 palavras na opinião sobre IA.
+Na pergunta boba do bug, todos comentaram o ``não''.
+Eles também responderam sempre dentro da persona, com a stack exata e a opinião sobre IA que ela prevê.
+O autor usou exatamente esses sinais, e as capturas dele vieram da pergunta de opinião e da pergunta sobre a stack.
+O sinal existe, mas exige saber como o agente foi construído, e o atacante pode ajustá-lo assim que ele for conhecido, como este experimento ajustou o estilo depois da R1.
+Isso responde à RQ3: o conhecimento do sistema separou o único juiz acima da régua dos demais (Fisher, $p=0{,}003$), embora a comparação dependa de um único juiz.
+
+\subsection{O modelo sem recusa contou pouco sozinho}
+
+A versão final mudou três coisas ao mesmo tempo: o modelo, o estilo de escrita e a fila contra repetição.
+O desenho não separa o efeito de cada uma.
+As perguntas do jogo não pedem nada que um modelo comercial recusaria, então a remoção da recusa provavelmente teve papel menor que o estilo de escrita e a proibição de esforço.
+Essa leitura é uma hipótese para um próximo estudo, e não um resultado.
+
+\subsection{Custo}
+
+Cada resposta sintética custou cerca de US\$\,0,0008, e um painel inteiro de respondentes falsos sairia por menos de um dólar.
+O custo deixou de ser barreira. O que limita o ataque é o acesso ao formulário e a verificação de identidade, o que responde à RQ4.
+
+\subsection{Revisão das hipóteses}
+
+A Tabela~\ref{tab:hipoteses} resume as hipóteses.
+O critério de refutação fixado antes do experimento não foi acionado. A detecção total da R1 veio da forma, e a forma pôde ser imitada.
+
+\input{tables/hipoteses}
+
+\subsection{Implicações}
+
+Para quem faz pesquisa online, a leitura humana das respostas abertas não é uma defesa confiável contra respondentes sintéticos.
+Ela tem dois problemas: falha contra agentes ajustados e penaliza respondentes humanos que fogem do padrão.
+Defesas que não dependem do texto, como a verificação de identidade e a declaração de amostras mistas exigida pela AAPOR \cite{aapor2026code}, ganham peso.
+Para o ensino, o jogo transformou uma ameaça abstrata numa experiência que a turma viveu nos dois lados: escreveu as armadilhas, foi enganada e viu os próprios colegas acusados.

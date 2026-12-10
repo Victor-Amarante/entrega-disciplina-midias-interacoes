@@ -1,0 +1,72 @@
+% !TEX root = ../main.tex
+\section{Introdução}\label{sec:introducao}
+
+Uma pesquisa online só mede opinião pública se quem responde for uma pessoa.
+Por muito tempo, essa premissa se defendeu com pouco esforço.
+Os robôs que preenchiam formulários marcavam opções ao acaso ou repetiam padrões, e por isso falhavam nas checagens de atenção, as perguntas que pedem ao respondente uma ação específica só para provar que ele leu o enunciado \cite{oppenheimer2009imc}.
+Uma resposta coerente funcionava, na prática, como prova de humanidade.
+
+Modelos de linguagem de grande porte (LLMs) desfizeram essa premissa.
+Westwood construiu um respondente sintético autônomo, com uma persona de cerca de 500 palavras e a instrução de parecer humano, que passou em 99,8\% de 6.000 checagens de atenção \cite{westwood2025threat}.
+Cada resposta custou cerca de US\$\,0,05, e de 10 a 52 respostas falsas bastariam para inverter a previsão de grandes pesquisas eleitorais americanas de 2024 \cite{westwood2025threat}.
+Ao mesmo tempo, LLMs passaram a ser usados de propósito como respondentes, em amostras de silício \cite{argyle2022outofone} e em gêmeos comportamentais de pessoas reais \cite{park2024selfreports}.
+O mesmo recurso técnico serve para simular uma população e para contaminar uma pesquisa feita com pessoas.
+Em junho de 2026, o código de ética da AAPOR passou a exigir que respostas geradas por IA sejam identificadas e que amostras mistas sejam declaradas \cite{aapor2026code}, mas a norma não diz como detectar o respondente que não se declara.
+
+Uma defesa óbvia é a leitura humana: um analista lê as respostas abertas e descarta as que parecem de máquina.
+Os estudos existentes não respondem se essa defesa funciona.
+Westwood testou o agente contra checagens automáticas, e não contra leitores humanos \cite{westwood2025threat}.
+Testes de Turing recentes mostram que um LLM com persona é julgado humano com mais frequência que os próprios humanos, mas numa conversa livre, em que o juiz pode perguntar de novo \cite{jones2025turing}.
+O caso intermediário, que é o de uma pesquisa real, fica de fora: o juiz lê respostas curtas a perguntas abertas, sem poder interrogar, e precisa decidir se descarta.
+
+Este trabalho estuda esse caso com um instrumento construído para a sala de aula, a \emph{Caça ao Respondente Sintético}.
+O jogo tem três atos:
+\begin{enumerate}
+\item a turma escreve perguntas-armadilha para pegar robôs;
+\item a turma responde ao questionário ao mesmo tempo que agentes de LLM com persona de desenvolvedor de software;
+\item cada pessoa julga cartões anônimos, cada um com as respostas de um respondente, como humano ou máquina.
+\end{enumerate}
+Ao longo do texto, dois papéis aparecem:
+\begin{itemize}
+\item \textbf{juízes} são as pessoas que leem os cartões e decidem se cada um é de um humano ou de uma máquina. No experimento, foram os estudantes da turma e o autor. Numa pesquisa real, seriam os analistas que leem as respostas e decidem quais descartar;
+\item \textbf{atacante} é quem controla os robôs: escolhe o modelo, escreve o prompt e define como eles escrevem. No experimento, o atacante foi o autor, que ajustou os agentes entre as rodadas. Numa pesquisa real, seria quem quer encher o questionário de respostas falsas.
+\end{itemize}
+O experimento nasceu de um mapa de futuro sobre sociedades simuladas \cite{amarante2026mapa}. Ele testa a ruptura que o mapa chama de agentes indistinguíveis de respondentes humanos, com dois efeitos previstos:
+\begin{itemize}
+\item a pesquisa online sem verificação de identidade deixa de ser confiável;
+\item respondentes sintéticos baratos passam a ser usados para manipular pesquisas.
+\end{itemize}
+
+O jogo passou por quatro rodadas entre 4 de novembro e 10 de dezembro de 2026.
+Entre a primeira e as seguintes, os agentes mudaram em resposta ao que a turma fez. Isso transforma o estudo numa pequena corrida entre quem escreve os prompts e quem lê as respostas.
+
+O trabalho responde a quatro perguntas de pesquisa:
+\begin{itemize}
+\item \textbf{RQ1.} Quem não conhece o sistema consegue apontar os robôs?
+\item \textbf{RQ2.} Quando os juízes acham uma pista, o atacante consegue apagá-la?
+\item \textbf{RQ3.} Saber como os robôs foram feitos ajuda a pegá-los?
+\item \textbf{RQ4.} Quanto custa um robô?
+\end{itemize}
+
+Quatro hipóteses foram registradas na documentação do experimento antes da primeira rodada:
+\begin{itemize}
+\item \textbf{H1.} A detecção fica perto do acaso nas perguntas genéricas e na checagem de atenção.
+\item \textbf{H2.} A detecção fica acima do acaso nas perguntas de contexto local e de experiência vivida.
+\item \textbf{H3.} Há humanos acusados de ser máquina.
+\item \textbf{H4.} Poucas respostas falsas bastam para virar uma enquete dividida.
+\end{itemize}
+O critério de refutação também foi fixado antes: se a turma identificasse os agentes bem acima do acaso mesmo nas perguntas genéricas, o efeito previsto no mapa estaria superestimado, pelo menos para respostas abertas.
+Depois da primeira rodada, entrou uma quinta hipótese, \textbf{H5}: sem a camada de recusa do modelo e com um estilo de escrita próprio, o agente deixa de ser reconhecido. As análises que dependem de H5 e o recorte do autor, decidido depois da última rodada, são exploratórios.
+
+As contribuições são três:
+\begin{itemize}
+\item \textbf{Um instrumento aberto e jogável} que mede a detecção humana de respondentes sintéticos em condições próximas às de uma pesquisa real. Ele controla a proporção de agentes por juiz e informa a régua do acaso no próprio placar.
+\item \textbf{Evidência de quatro rodadas.} Uma pista que deu acerto total foi apagada por uma mudança de prompt, e a detecção caiu para abaixo do acaso.
+\item \textbf{Um recorte por conhecimento do sistema.} Ele indica que a detecção dependeu de saber como os agentes foram construídos. Mostra também que o custo da desconfiança recaiu sobre humanos que responderam com humor ou hesitação.
+\end{itemize}
+
+A Seção~\ref{sec:relacionados} discute os trabalhos relacionados.
+A Seção~\ref{sec:metodologia} descreve o jogo, os agentes e o que mudou entre as rodadas.
+A Seção~\ref{sec:configuracao} apresenta as rodadas, as métricas e a análise estatística.
+Os resultados estão na Seção~\ref{sec:resultados} e são discutidos na Seção~\ref{sec:discussao}.
+A Seção~\ref{sec:ameacas} trata das ameaças à validade, e a Seção~\ref{sec:conclusao} conclui.

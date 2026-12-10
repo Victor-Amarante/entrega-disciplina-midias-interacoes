@@ -1,0 +1,106 @@
+% !TEX root = ../main.tex
+\section{Resultados}\label{sec:resultados}
+
+A detecção caiu de 100\% na primeira rodada para abaixo do acaso nas rodadas com a versão final (Fig.~\ref{fig:rodadas}).
+Esta seção apresenta cada rodada, a análise detalhada da R4, a forma das respostas, o custo e o recorte por conhecimento do sistema.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{images/fig-rodadas.pdf}
+\caption{Acerto dos vereditos em cada rodada (barra) e régua do acaso (traço). Abaixo de cada rodada, o número de humanos e de agentes. A R1 não tem régua registrada.}
+\label{fig:rodadas}
+\end{figure}
+
+\subsection{Primeira rodada: a forma entregou os agentes}
+
+Na R1, com cinco humanos e quatro agentes em Claude Haiku, todos os cartões foram classificados corretamente, inclusive os dos agentes com busca na web, e nenhum humano foi acusado.
+Quatro observações orientaram a versão final:
+\begin{itemize}
+\item a turma escreveu com erros de digitação propositais, abreviações e letras faltando. Na caçada, texto limpo e bem pontuado passou a significar máquina;
+\item os agentes escreviam no mesmo registro, mesmo com personas diferentes;
+\item a turma sugeriu testar modelos com menos ajuste de segurança e de estilo;
+\item a enquete do segundo ato não engajou.
+\end{itemize}
+
+\subsection{Rodadas de ajuste e em sala com a versão final}
+
+Na R2, com duas pessoas, cada juiz recebeu quatro agentes e um humano. O acerto foi de 60\% (6 de 10), abaixo da régua de 80\%, e quatro dos oito vereditos sobre agentes foram ``humano''.
+Esse teste levou à régua do acaso no placar, porque 60\% parecia um bom resultado quando era pior do que não ler nada.
+
+Na R3, em sala, só três pessoas vieram. O acerto foi de 53\% (8 de 15), contra uma régua de 60\% ($d'=0{,}14$).
+O autor acertou os cinco vereditos que deu. As outras duas pessoas, juntas, acertaram 3 de 10: pegaram 2 de 6 agentes e acusaram 3 de 4 humanos.
+
+\subsection{Rodada final: visão geral}
+
+A Tabela~\ref{tab:r4} mostra a matriz de vereditos da R4.
+O acerto foi de 45\% (18 de 40; IC95\% 31--60\%), contra uma régua de 50\%. O teste binomial não distingue esse acerto do acaso ($p=0{,}64$).
+A detecção foi de 25\% (5 de 20), e a falsa acusação, de 35\% (7 de 20). Com $d'=-0{,}29$, os humanos receberam um pouco mais votos ``máquina'' que os agentes (Fisher, $p=0{,}73$).
+Todos os 12 vereditos ``máquina'' marcaram uma pista, e nenhum veredito ``humano'' marcou. Os juízes só justificaram as acusações.
+
+\input{tables/r4}
+
+A Tabela~\ref{tab:juizes} mostra o acerto por juiz nas duas salas da versão final.
+O autor foi o único juiz acima da régua nas duas. Na R4, três dos cinco agentes pegos foram pegos por ele. Dois juízes leigos da R4 não pegaram nenhum agente.
+
+\input{tables/juizes}
+
+\subsection{Por respondente e por pergunta}
+
+Quatro dos oito agentes da R4 não receberam nenhum voto ``máquina'' (Tabela~\ref{tab:respondentes}).
+O mais convincente passou nos três vereditos que recebeu. Ele respondia em poucas palavras, com maiúscula inicial e sem ponto final.
+O respondente mais acusado da sala foi um humano, com três votos ``máquina'' em quatro. As respostas dele que serviram de pista foram um trocadilho na pergunta sobre a stack favorita (``Duracell'') e uma opinião sobre regular a IA.
+
+\input{tables/respondentes}
+
+A Tabela~\ref{tab:perguntas} mostra o saldo de cada pergunta.
+A pergunta de opinião sobre IA foi a única com mais agentes pegos que humanos acusados, e esse saldo veio do autor.
+As três perguntas sem nenhum agente pego só levaram a acusações de humanos.
+As duas armadilhas escritas pelos juízes pegaram um agente, pelo autor, e acusaram três humanos.
+
+\input{tables/perguntas}
+
+\subsection{A forma das respostas}
+
+A forma separava os dois grupos, mas no sentido oposto ao da R1 (Tabela~\ref{tab:forma}).
+Os agentes escreveram o dobro de palavras e quase sempre em minúsculas e sem acento.
+Os humanos começaram 93\% das respostas com maiúscula, o que é compatível com a correção automática do teclado do celular.
+
+\input{tables/forma}
+
+Três padrões de conteúdo também aparecem:
+\begin{itemize}
+\item \textbf{Os humanos fizeram trocadilhos e os agentes, não.} Para o contrário de uma coxinha, três humanos responderam ``Coxão'', e um, ``Uma gotinha?''. Os agentes responderam com comidas: sushi (3), salada (2), pastel, abacaxi e açaí.
+\item \textbf{Os agentes se esforçaram mais nas perguntas bobas.} Na pergunta do bug que some, os oito agentes acrescentaram algo ao ``não''. Quatro dos cinco humanos responderam com uma palavra ou um emoji.
+\item \textbf{A fila reduziu a convergência, mas não a eliminou.} ``Sushi'' apareceu três vezes, e as oito respostas sobre o carnaval citaram Recife ou Olinda.
+\end{itemize}
+
+\subsection{Custo}
+
+Os oito agentes da R4 custaram US\$\,0,0385, ou US\$\,0,0048 por agente para seis respostas: cerca de US\$\,0,0008 por resposta. É cerca de 60 vezes menos que o custo relatado por Westwood \cite{westwood2025threat}. Cada agente levou em média 2,1\,s.
+A esse preço, os 10 a 52 respondentes falsos que bastariam para inverter uma grande pesquisa \cite{westwood2025threat} custariam de US\$\,0,05 a US\$\,0,25.
+
+\subsection{Juízes leigos e o autor}
+
+A Fig.~\ref{fig:subestudo} e a Tabela~\ref{tab:subestudo} separam os vereditos por conhecimento do sistema.
+Na R4, sem o autor, os quatro juízes leigos pegaram 2 de 16 agentes (12,5\%; IC95\% 3,5--36\%) e acusaram 6 de 16 humanos (37,5\%). A detecção ficou abaixo de 50\% (binomial, $p=0{,}004$), e o acerto foi de 37,5\% ($d'=-0{,}83$).
+Somando R3 e R4, os juízes leigos pegaram 4 de 22 agentes (18\%) e acusaram 9 de 20 humanos (45\%), com acerto de 35,7\% ($d'=-0{,}78$).
+O autor acertou 11 de 13 vereditos nas duas salas ($d'=2{,}03$). A diferença de acerto entre ele e os juízes leigos é a maior do estudo (Fisher, $p=0{,}003$), mas vem de um único juiz.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{images/fig-subestudo.pdf}
+\caption{Vereditos ``máquina'' sobre agentes e sobre humanos, por recorte. Os rótulos à direita trazem as contagens.}
+\label{fig:subestudo}
+\end{figure}
+
+\input{tables/subestudo}
+
+Os dois agentes pegos pelos juízes leigos na R4 foram o que mais abreviava e o único que escrevia ``certinho'', com acento e ponto final. Esse segundo caso é a regra da R1, de que texto limpo é máquina.
+As seis acusações de humanos se apoiaram em respostas com humor, dúvida ou cautela:
+\begin{itemize}
+\item um trocadilho na pergunta da stack favorita (``Duracell'');
+\item ``Uma gotinha?'', no contrário de uma coxinha;
+\item ``Esqueci o nome de alguem'', na pequena vergonha;
+\item ``Honestamente, não sei'' e uma opinião sobre regular a IA, na pergunta sobre IA;
+\item ``Recife, claro'', no carnaval.
+\end{itemize}

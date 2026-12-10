@@ -1,0 +1,43 @@
+% !TEX root = ../main.tex
+\section{Trabalhos Relacionados}\label{sec:relacionados}
+
+Este trabalho se apoia em quatro linhas: LLMs usados como respondentes simulados, o respondente sintético adversarial, a detecção de máquinas por humanos e as defesas e normas que surgiram em resposta. A última subseção resume o que fica em aberto.
+
+\subsection{LLMs como respondentes e como indivíduos}
+
+Argyle et al. mostraram que um LLM condicionado por um perfil demográfico reproduz distribuições de respostas de subgrupos, o que chamaram de fidelidade algorítmica e de amostras de silício \cite{argyle2022outofone}.
+Bisbee et al. confirmaram que as médias batem com as da ANES. Mas a variância sintética é comprimida, os coeficientes de regressão divergem e a mesma instrução muda de resultado em poucos meses \cite{bisbee2024synthetic}.
+Wang et al. mostraram que LLMs que substituem participantes achatam e retratam errado grupos demográficos \cite{wang2024flatten}, e uma síntese da Nielsen Norman Group chega à mesma conclusão sobre usuários sintéticos em pesquisa de experiência: eles variam menos que pessoas \cite{budiu2025nng}.
+Um passo adiante é o gêmeo comportamental. Park et al. ancoraram agentes em entrevistas de duas horas com 1.052 pessoas e chegaram a 83--86\% da consistência teste-reteste das próprias pessoas \cite{park2024selfreports}.
+O respondente sintético e o gêmeo diferem em quem representam. O primeiro é uma persona inventada, que só precisa ser plausível. O segundo copia uma pessoa real e pode ser conferido contra ela. Os agentes deste trabalho são do primeiro tipo.
+
+Na escala da sociedade, OASIS e AgentSociety simulam de dezenas de milhares a um milhão de agentes em redes sociais artificiais \cite{yang2024oasis,piao2025agentsociety}, sobre a arquitetura de agentes generativos com memória e reflexão \cite{park2023generative}.
+Larooij e Törnberg apontam que essa literatura raramente demonstra validade operacional \cite{larooij2025abm}. Suresh observou que, em tarefas de raciocínio, modelos de fronteira abandonam a persona e convergem para uma identidade única \cite{suresh2025twofaced}.
+Esse colapso de persona aparece na primeira rodada deste trabalho, em que agentes com personas diferentes escreviam no mesmo registro.
+
+\subsection{O respondente sintético adversarial}
+
+As checagens de atenção surgiram para filtrar respondentes que não leem o questionário \cite{oppenheimer2009imc}.
+Elas funcionavam contra bots de formulário porque esses bots não entendiam o texto.
+O agente de Westwood lê a pergunta como uma pessoa lê. Ele passou em 99,8\% de 6.000 checagens, a cerca de US\$\,0,05 por resposta \cite{westwood2025threat}.
+A capacidade de recusar pedidos, que modelos comerciais recebem no ajuste de segurança, também pode ser removida. Arditi et al. mostraram que a recusa é mediada por uma única direção no espaço de ativações, e que apagá-la faz o modelo deixar de recusar \cite{arditi2024refusal}. Modelos abertos modificados assim, chamados \emph{abliterated}, estão disponíveis por API \cite{abliteration2026}.
+
+\subsection{Humanos detectando máquinas}
+
+O teste de Turing propõe que um juiz converse com um humano e uma máquina e tente dizer qual é qual \cite{turing1950}.
+Jones e Bergen fizeram dois testes de Turing de três partes, aleatorizados, controlados e pré-registrados. O GPT-4.5, instruído a adotar uma persona humana, foi julgado humano em 73\% das vezes \cite{jones2025turing}.
+O jogo deste trabalho é uma variante sem conversa. O juiz vê só respostas escritas a um questionário, como faria um analista diante da planilha de uma pesquisa, e não pode fazer novas perguntas.
+
+\subsection{Defesas e normas}
+
+Painéis comerciais respondem ao problema com verificação por telefone, cruzamento com cadastros e localização \cite{verasight2025}.
+Desde junho de 2026, o código de ética da AAPOR diz que respostas geradas por IA não são participantes de pesquisa e precisam ser identificadas \cite{aapor2026code}.
+As duas respostas mudam quem pode responder ou o que precisa ser declarado. Nenhuma das duas avalia se a leitura das respostas ainda separa gente de máquina.
+
+\subsection{Lacuna}
+
+A Tabela~\ref{tab:lacuna} compara este trabalho com os mais próximos.
+Falta medir a detecção humana no formato de uma pesquisa: respostas abertas e curtas, sem conversa, julgadas por leigos.
+Também falta saber se perguntas escritas pelos próprios juízes ajudam, se a pista que funciona resiste a um ajuste do atacante e quanto o conhecimento sobre a construção dos agentes muda o resultado.
+
+\input{tables/lacuna}

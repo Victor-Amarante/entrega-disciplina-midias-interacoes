@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\caption{Mudanças entre a primeira rodada e a versão final}
+\label{tab:mudancas}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|L{2.5cm}|L{4.2cm}|L{4.6cm}|L{5.0cm}|}
+\hline
+\textbf{Aspecto} & \textbf{Rodada 1 (4/11)} & \textbf{Versão final (a partir de 25/11)} & \textbf{Observação que motivou} \\
+\hline
+Modelo & Claude Haiku & \texttt{abliterated-\allowbreak model-\allowbreak large-\allowbreak v2} (GLM-5.3 sem recusa) & Respostas ``certinhas'' e homogêneas; a turma sugeriu um modelo com menos ajuste \\
+Busca na web & Metade dos agentes & Nenhum agente & Os agentes com busca foram pegos como os outros; a pista foi a forma \\
+Estilo de escrita & Nenhum; o modelo escrevia limpo & Um por agente: seco, sem acento, abreviado, com erro de digitação & A turma escreveu errado de propósito para parecer humana \\
+Esforço & Sem regra; frases completas e tom educado & Pergunta boba em uma a três palavras, sem piada & No teste de 25/11, os agentes responderam ``qual é a cor do Sol?'' com frases longas, e os humanos com uma palavra \\
+Repetição & Agentes em paralelo & Fila de dois; cada um vê os anteriores & Seis de oito agentes deram a mesma resposta numa pergunta \\
+Perguntas fixas & Genérica e checagem de atenção & Banco de 9; uma de cada tipo por sala & A checagem foi mais fácil para a máquina do que para gente \\
+Tipos de armadilha & Seis, incluindo local e ``aqui na sala'' & Três: pegadinha, sem filtro e experiência vivida & Perguntas que só um lado sabe entregam o agente pelo conteúdo \\
+Placar & Só taxas & Frases, matriz, régua do acaso e grade por jogador & Com acerto total, interessava saber como cada um acertou \\
+\hline
+\end{tabular}
+\end{table*}

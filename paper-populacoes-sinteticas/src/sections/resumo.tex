@@ -1,0 +1,31 @@
+% !TEX root = ../main.tex
+\begin{abstract}
+Pesquisas online pressupõem que há uma pessoa do outro lado, e por muito tempo a coerência da resposta bastava para separar gente de robô. Agentes baseados em modelos de linguagem de grande porte (LLMs) passam hoje em quase todas as checagens de atenção a um custo de centavos.
+Este trabalho apresenta a \emph{Caça ao Respondente Sintético}, um jogo de navegador em que uma turma escreve perguntas-armadilha, responde a um questionário junto com agentes de LLM que têm persona de desenvolvedor de software e depois julga cartões anônimos como humano ou máquina.
+O jogo passou por quatro rodadas entre novembro e dezembro de 2026. Na primeira, com Claude Haiku, a turma acertou todos os vereditos, guiada pela forma do texto. A versão final trocou o modelo por um modelo aberto com a recusa removida, deu a cada agente um estilo de escrita e fez os agentes evitarem repetir uns aos outros.
+Na rodada final (5 humanos, 8 agentes, 40 vereditos), o acerto foi de 45\%, contra 50\% de quem desse sempre o mesmo veredito.
+Somando as duas rodadas da versão final, os juízes que não conheciam a construção dos agentes pegaram 4 de 22 agentes (18\%) e acusaram 9 de 20 humanos (45\%). O autor, que conhecia os prompts, acertou 11 de 13 vereditos.
+A pista que denunciava os agentes foi apagada por uma mudança de prompt, e quem foi acusado foi quem respondeu com humor ou hesitação. Cada resposta sintética custou cerca de US\$\,0,0008.
+Os resultados, exploratórios e de amostra pequena, indicam que ler respostas abertas e curtas deixou de ser uma defesa confiável contra respondentes sintéticos.
+\end{abstract}
+
+\begin{IEEEkeywords}
+respondentes sintéticos, pesquisa online, detecção de bots, modelos de linguagem, teste de Turing, sociedades simuladas
+\end{IEEEkeywords}
+
+\begin{otherlanguage}{english}
+\renewcommand{\IEEEkeywordsname}{Keywords}
+\begin{abstract}
+Online surveys assume that a person is on the other side, and for a long time a coherent answer was enough to tell people from bots. Agents built on large language models (LLMs) now pass almost every attention check at a cost of cents.
+This paper presents the \emph{Synthetic Respondent Hunt}, a browser game in which a class writes trap questions, answers a survey alongside LLM agents with software-developer personas, and then judges anonymous cards as human or machine.
+The game went through four rounds between November and December 2026. In the first, with Claude Haiku, the class judged every card correctly, guided by the form of the text. The final version switched to an open model with refusal removed, gave each agent a writing style, and made agents avoid repeating one another.
+In the final round (5 humans, 8 agents, 40 verdicts), accuracy was 45\%, against 50\% for a judge who always gives the same verdict.
+Across the two rounds of the final version, judges who did not know how the agents were built caught 4 of 22 agents (18\%) and accused 9 of 20 humans (45\%). The author, who knew the prompts, got 11 of 13 verdicts right.
+The cue that gave agents away was erased by a prompt change, and those accused were the people who answered with humor or hesitation. Each synthetic answer cost about US\$\,0.0008.
+These exploratory, small-sample results suggest that reading short open-ended answers is no longer a reliable defense against synthetic respondents.
+\end{abstract}
+
+\begin{IEEEkeywords}
+synthetic respondents, online surveys, bot detection, language models, Turing test, simulated societies
+\end{IEEEkeywords}
+\end{otherlanguage}

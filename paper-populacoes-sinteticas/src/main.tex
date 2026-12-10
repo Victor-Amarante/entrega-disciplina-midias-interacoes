@@ -1,0 +1,59 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[english,brazilian]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{../}}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage{listings}
+\lstset{basicstyle=\scriptsize\ttfamily, breaklines=true, columns=fullflexible, keepspaces=true,
+  frame=single, framesep=2pt, aboveskip=2pt, belowskip=6pt, breakindent=0pt, inputencoding=utf8,
+  extendedchars=true, literate={á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {é}{{\'e}}1 {ê}{{\^e}}1
+  {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ô}{{\^o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Ç}{{\c C}}1}
+
+\renewcommand{\IEEEkeywordsname}{Palavras-chave}
+
+\begin{document}
+
+\title{Ler Não Basta: Detecção Humana de Respondentes Sintéticos Baseados em LLM em Pesquisas Online}
+
+\author{
+\IEEEauthorblockN{Victor Amarante F. da Silva}
+\IEEEauthorblockA{\textit{Centro de Informática} \\
+\textit{Universidade Federal de Pernambuco}\\
+Recife, Brasil \\
+vafs@cin.ufpe.br}
+\and
+\IEEEauthorblockN{Giordano Cabral}
+\IEEEauthorblockA{\textit{Centro de Informática} \\
+\textit{Universidade Federal de Pernambuco}\\
+Recife, Brasil \\
+grec@cin.ufpe.br}
+}
+
+\maketitle
+
+\input{sections/resumo}
+\input{sections/introducao}
+\input{sections/trabalhos-relacionados}
+\input{sections/metodologia}
+\input{sections/configuracao-experimental}
+\input{sections/resultados}
+\input{sections/discussao}
+\input{sections/ameacas-validade}
+\input{sections/conclusao}
+\input{sections/agradecimentos}
+\appendices
+\input{sections/apendice}
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}

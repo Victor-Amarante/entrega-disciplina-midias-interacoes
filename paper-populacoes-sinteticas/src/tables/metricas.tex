@@ -1,0 +1,21 @@
+\begin{table}[t]
+\caption{Métricas}
+\label{tab:metricas}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|L{1.75cm}|L{3.2cm}|L{2.55cm}|}
+\hline
+\textbf{Métrica} & \textbf{Definição} & \textbf{O que revela} \\
+\hline
+Acerto & vereditos certos / vereditos & se a sala separou gente de máquina \\
+Régua do acaso & maior grupo / vereditos & acerto de quem não lê nada \\
+Detecção & ``máquina'' sobre agentes / vereditos sobre agentes & agentes pegos \\
+Falsa acusação & ``máquina'' sobre humanos / vereditos sobre humanos & custo de exclusão \\
+$d'$ & $z(\text{detecção}) - z(\text{falsa acusação})$ & sensibilidade; $<0$ é invertida \\
+Pista & pergunta marcada na acusação & armadilha que funcionou \\
+Custo & US\$ por agente, registrado na chamada & preço de um respondente \\
+Forma & palavras, maiúscula inicial, acento, ponto final & diferença de escrita \\
+\hline
+\end{tabular}
+\end{table}
