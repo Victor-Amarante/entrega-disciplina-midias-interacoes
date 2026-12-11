@@ -1,4 +1,4 @@
-# Paper: Ler Não Basta
+# Paper: O Custo de Parecer Humano
 
 Artigo no formato IEEE (classe `IEEEtran`, modo `conference`), com a mesma organização do TCC: um arquivo principal, um arquivo por seção, tabelas separadas e bibliografia em BibTeX. O corpo está em português, com Resumo e Abstract.
 
